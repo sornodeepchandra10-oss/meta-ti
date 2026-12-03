@@ -31,3 +31,16 @@ OPTEEMACHINE = "k3-am64x"
 MACHINE_ESSENTIAL_EXTRA_RRECOMMENDS += "prueth-fw pruhsr-fw prusw-fw pruprp-fw"
 
 SERIAL_CONSOLES = "115200;ttyS2"
+
+
+IMAGE_BOOT_FILES:append = " *.dtb"
+IMAGE_ROOTFS_EXTRA_SPACE = "65536"
+
+IMAGE_INSTALL:append = " \
+    tpm2-tools \
+    tpm2-tss \
+    libtss2-tcti-device \
+"
+
+VIRTUAL-RUNTIME_init_manager:pn-packagegroup-ti-core-initramfs = "busybox"
+VIRTUAL-RUNTIME_dev_manager:pn-packagegroup-ti-core-initramfs = "busybox"
